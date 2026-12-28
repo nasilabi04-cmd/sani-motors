@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satılanlar Arşivi — Sani Motors</title>
+  <meta name="description" content="Sani Motors tarafından İstanbul, Bodrum, Ankara ve İzmir'deki koleksiyonculara teslim edilen özel araç arşivi.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/showroom-lounge.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 08 / Teslimat Arşivi</span>
+        <h1 class="display-title" style="margin-top:14px;">Satılanlar & Referanslar</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Her teslimat yeni bir koleksiyon hikayesidir. Seçkin sahiplerine ulaştırdığımız son özel otomobillerden bir seçki.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="grid-3" id="archiveGrid"></div>
+
+        <div class="glass-panel glass-panel--gold reveal" style="margin-top:52px; padding:44px; text-align:center;">
+          <span class="eyebrow">Özel Tedarik</span>
+          <h2 class="section-title" style="margin-top:14px;">Aradığınız özel konfigürasyon vitrinde yok mu?</h2>
+          <p class="lead-copy" style="margin:14px auto 26px;">
+            Avrupa ve Türkiye'deki kapalı koleksiyon ağımızdan istediğiniz renk, donanım ve kilometredeki aracı sizin için tedarik ediyoruz.
+          </p>
+          <a href="iletisim.html" class="btn btn--primary">Özel Sipariş Talebi Oluştur</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      document.getElementById('archiveGrid').innerHTML = window.SANI_SOLD_ARCHIVE.map((item, i) => `
+        <article class="glass-panel glass-shimmer tilt-card reveal reveal-delay-${(i % 3) + 1}" style="overflow:hidden; border-radius:var(--radius-xl);">
+          <div style="position:relative; aspect-ratio:16/10; overflow:hidden;">
+            <img src="${item.image}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; filter:saturate(0.75) brightness(0.86);">
+            <span class="tag" style="position:absolute; top:16px; left:16px; background:rgba(5,6,8,0.72); border-color:rgba(214,177,114,0.45); color:var(--gold-bright);">Teslim Edildi</span>
+            <span class="tag" style="position:absolute; top:16px; right:16px;">${item.year}</span>
+          </div>
+          <div style="padding:24px;">
+            <div class="mono" style="font-size:0.72rem; color:var(--gold); letter-spacing:0.12em;">${item.delivered.toUpperCase()} • ${item.city.toUpperCase()}</div>
+            <h3 style="font-size:1.35rem; font-weight:600; margin-top:6px;">${item.title}</h3>
+            <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:10px;">${item.note}</p>
+          </div>
+        </article>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>

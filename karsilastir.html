@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araç Karşılaştırma — Sani Motors</title>
+  <meta name="description" content="Sani Motors koleksiyonundaki üç aracı güç, hızlanma, kilometre ve fiyat açısından yan yana karşılaştırın.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/ferrari-roma.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 05 / Karşılaştırma</span>
+        <h1 class="display-title" style="margin-top:14px;">Yan Yana Kıyaslayın</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Koleksiyondan üç adete kadar araç seçerek performans ve değer metriklerini buzlu cam matriste analiz edin.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="glass-panel glass-panel--strong reveal" style="padding:24px; margin-bottom:28px;">
+          <div class="grid-3">
+            <div class="field">
+              <label for="cmp1">1. Araç</label>
+              <select id="cmp1" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="cmp2">2. Araç</label>
+              <select id="cmp2" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="cmp3">3. Araç</label>
+              <select id="cmp3" class="select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="compareCards" class="grid-3" style="margin-bottom:28px;"></div>
+
+        <div class="glass-panel reveal" style="padding:32px; overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; min-width:640px;">
+            <tbody id="compareRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const vehicles = window.SANI_VEHICLES;
+      const selects = [document.getElementById('cmp1'), document.getElementById('cmp2'), document.getElementById('cmp3')];
+      selects.forEach((sel, idx) => {
+        sel.innerHTML = vehicles.map((v, i) => `<option value="${v.id}" ${i === idx ? 'selected' : ''}>${v.brand} ${v.model}</option>`).join('');
+        sel.addEventListener('change', render);
+      });
+
+      function render() {
+        const chosen = selects.map(s => vehicles.find(v => v.id === s.value));
+        document.getElementById('compareCards').innerHTML = chosen.map(v => `
+          <div class="glass-panel" style="overflow:hidden;">
+            <div style="aspect-ratio:16/9; overflow:hidden;">
+              <img src="${v.image}" alt="${v.brand} ${v.model}" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div style="padding:20px;">
+              <div class="vehicle-card-brand">${v.brand} • ${v.year}</div>
+              <h3 style="font-size:1.3rem; margin-top:4px;">${v.model}</h3>
+              <div class="mono" style="color:var(--gold-bright); font-size:1.15rem; margin-top:8px;">${window.formatTRY(v.price)}</div>
+              <a href="arac-detay.html?id=${v.id}" class="btn btn--glass btn--sm" style="margin-top:14px; width:100%;">Detayları Gör</a>
+            </div>
+          </div>
+        `).join('');
+
+        const maxHp = Math.max(...chosen.map(v => v.hp));
+        const rows = [
+          { label: 'Beygir Gücü', render: v => `<div style="display:flex; flex-direction:column; gap:6px;"><span class="mono">${v.hp} HP</span><div class="meter"><div class="meter-fill" style="width:${(v.hp / maxHp * 100).toFixed(0)}%;"></div></div></div>` },
+          { label: '0–100 km/s', render: v => `<span class="mono">${v.zeroHundred} sn</span>` },
+          { label: 'Azami Hız', render: v => `<span class="mono">${v.topSpeed} km/s</span>` },
+          { label: 'Tork', render: v => `<span class="mono">${v.torque}</span>` },
+          { label: 'Motor', render: v => v.engine },
+          { label: 'Şanzıman', render: v => v.transmission },
+          { label: 'Çekiş', render: v => v.drivetrain },
+          { label: 'Kilometre', render: v => `<span class="mono">${window.formatKM(v.km)}</span>` },
+          { label: 'Ekspertiz Skoru', render: v => `<span class="tag tag--emerald">${v.inspectionScore} / 100</span>` },
+          { label: 'Showroom', render: v => v.location }
+        ];
+
+        document.getElementById('compareRows').innerHTML = rows.map(r => `
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <th style="text-align:left; padding:16px 12px; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); width:22%;">${r.label}</th>
+            ${chosen.map(v => `<td style="padding:16px 12px; font-size:0.94rem;">${r.render(v)}</td>`).join('')}
+          </tr>
+        `).join('');
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

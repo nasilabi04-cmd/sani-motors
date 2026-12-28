@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takas & Ön Değerleme — Sani Motors</title>
+  <meta name="description" content="Mevcut lüks aracınız için saniyeler içinde ön takas değerleme aralığını öğrenin ve uzman ekspertiz randevusu alın.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/porsche-gt3rs.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 07 / Takas & Değerleme</span>
+        <h1 class="display-title" style="margin-top:14px;">Anında Ön Değerleme</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Mevcut aracınızı showroom envanterimizdeki herhangi bir modelle şeffaf piyasa değerinde takas edin.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <form id="tradeForm" class="glass-panel glass-panel--strong reveal" style="padding:36px; display:flex; flex-direction:column; gap:20px;">
+            <span class="eyebrow">Araç Bilgileri</span>
+            <div class="grid-2" style="gap:16px;">
+              <div class="field">
+                <label for="trBrand">Marka</label>
+                <select id="trBrand" class="select">
+                  <option value="1.35">Porsche</option>
+                  <option value="1.25">Mercedes-AMG</option>
+                  <option value="1.15">BMW M</option>
+                  <option value="1.20">Range Rover</option>
+                  <option value="1.45">Ferrari / Lamborghini</option>
+                  <option value="1.05">Audi RS</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trYear">Model Yılı</label>
+                <select id="trYear" class="select">
+                  <option value="2025">2025</option>
+                  <option value="2024" selected>2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:16px;">
+              <div class="field">
+                <label for="trKm">Kilometre</label>
+                <input id="trKm" class="input" type="number" min="0" max="200000" step="1000" value="12000">
+              </div>
+              <div class="field">
+                <label for="trCondition">Kaporta Durumu</label>
+                <select id="trCondition" class="select">
+                  <option value="1.0">Hatasız / Boyasız</option>
+                  <option value="0.94">1-2 Parça Lokal Boya</option>
+                  <option value="0.88">Boyalı Parça Mevcut</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="trTarget">Hedeflediğiniz Sani Motors Aracı</label>
+              <select id="trTarget" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="trPhone">Telefon Numaranız</label>
+              <input id="trPhone" class="input" type="tel" placeholder="+90 5XX XXX XX XX" required>
+            </div>
+            <button type="submit" class="btn btn--primary">Takas Teklifi Talep Et</button>
+          </form>
+
+          <div class="glass-panel glass-panel--gold reveal reveal-delay-1" style="padding:36px; display:flex; flex-direction:column; gap:20px;">
+            <span class="eyebrow">Tahmini Değer Aralığı</span>
+            <div class="mono" style="font-size:clamp(1.8rem, 3.2vw, 2.5rem); font-weight:600; color:var(--gold-bright);" id="estRange">₺18.500.000 — ₺20.800.000</div>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">
+              Bu aralık, güncel lüks segment piyasa endeksi ve girdiğiniz temel bilgiler ışığında hesaplanan ön değerlemedir. Kesin teklif ücretsiz showroom ekspertizi sonrası 60 dakika içinde sunulur.
+            </p>
+            <div style="padding:20px; border-radius:16px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+              <div class="spec-mini-label">Hedef Araç Farkı (Tahmini)</div>
+              <div class="mono" style="font-size:1.35rem; margin-top:6px;" id="diffEstimate">₺0</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem; color:var(--text-secondary);">
+              <div>✓ Aynı gün noter devri ve anında EFT ödemesi</div>
+              <div>✓ İstanbul içi kapalı kasa çekiciyle ücretsiz ekspertiz alımı</div>
+              <div>✓ İki araçlık veya kredi bağlantılı esnek takas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const targetSel = document.getElementById('trTarget');
+      targetSel.innerHTML = window.SANI_VEHICLES.map(v => `<option value="${v.price}">${v.brand} ${v.model} (${window.formatTRY(v.price)})</option>`).join('');
+
+      function estimate() {
+        const mult = Number(document.getElementById('trBrand').value);
+        const year = Number(document.getElementById('trYear').value);
+        const km = Math.max(0, Number(document.getElementById('trKm').value) || 0);
+        const cond = Number(document.getElementById('trCondition').value);
+        const targetPrice = Number(targetSel.value);
+
+        const base = 16500000 * mult;
+        const yearFactor = Math.max(0.58, 1 - (2025 - year) * 0.08);
+        const kmFactor = Math.max(0.62, 1 - km / 260000);
+        const mid = Math.round((base * yearFactor * kmFactor * cond) / 100000) * 100000;
+        const low = Math.round((mid * 0.94) / 100000) * 100000;
+        const high = Math.round((mid * 1.06) / 100000) * 100000;
+        const diff = Math.max(0, targetPrice - mid);
+
+        document.getElementById('estRange').textContent = `${window.formatTRY(low)} — ${window.formatTRY(high)}`;
+        document.getElementById('diffEstimate').textContent = window.formatTRY(diff);
+      }
+
+      ['trBrand', 'trYear', 'trKm', 'trCondition', 'trTarget'].forEach(id => {
+        document.getElementById(id).addEventListener('input', estimate);
+      });
+      document.getElementById('tradeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.showToast('Takas değerleme talebiniz alındı. Ekspertiz ekibimiz 30 dk içinde sizi arayacak.');
+      });
+      estimate();
+    })();
+  </script>
+</body>
+</html>

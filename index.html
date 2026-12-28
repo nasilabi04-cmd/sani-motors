@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sani Motors — Vizyoner Lüks Oto Galeri & Showroom</title>
+  <meta name="description" content="Sani Motors koyu lüks oto galeri ve buzlu cam showroom deneyimi. Süperspor ve koleksiyon araçlarını sinematik vitrin ve şeffaf ekspertiz ile keşfedin.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Hero Showcase -->
+    <section class="hero" aria-label="Öne Çıkan Koleksiyon">
+      <div class="hero-media" id="heroMedia"></div>
+      <div class="hero-scrim"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <span class="eyebrow">İstanbul • Nişantaşı & Etiler Lounge</span>
+            <h1 class="display-title">
+              Işık, cam ve<br>saf mühendislik.
+            </h1>
+            <p class="lead-copy">
+              Sani Motors, seçkin süperspor ve koleksiyon otomobillerini buzlu cam mimarisi, şeffaf mikron ekspertizi ve özel teslimat deneyimiyle buluşturur.
+            </p>
+            <div class="hero-actions">
+              <a href="vitrin.html" class="btn btn--primary">Vitrini Keşfet</a>
+              <a href="ekspertiz.html" class="btn btn--glass">Ekspertiz Şeması</a>
+              <a href="iletisim.html" class="btn btn--ghost">VIP Randevu Al →</a>
+            </div>
+          </div>
+
+          <aside class="hero-spotlight glass-panel glass-panel--strong glass-panel--gold glass-shimmer" id="heroSpotlight" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <span class="tag tag--gold" id="hsBadge">Özel Koleksiyon</span>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);" id="hsIndex">01 / 04</span>
+            </div>
+            <div>
+              <div class="vehicle-card-brand" id="hsBrand">Porsche</div>
+              <h2 style="font-size:1.7rem; font-weight:600; margin-top:2px; letter-spacing:-0.02em;" id="hsModel">911 GT3 RS</h2>
+              <div class="mono" style="font-size:1.15rem; color:var(--gold-bright); margin-top:8px;" id="hsPrice">₺42.500.000</div>
+            </div>
+            <div class="hero-spotlight-specs">
+              <div><div class="spec-mini-label">Güç</div><div class="spec-mini-value" id="hsHp">525 HP</div></div>
+              <div><div class="spec-mini-label">0–100</div><div class="spec-mini-value" id="hsZero">3.2 sn</div></div>
+              <div><div class="spec-mini-label">KM</div><div class="spec-mini-value" id="hsKm">2.450 km</div></div>
+            </div>
+            <a href="arac-detay.html?id=porsche-911-gt3-rs" class="btn btn--glass btn--sm" id="hsLink" style="width:100%;">Stüdyo Detayını Aç</a>
+          </aside>
+        </div>
+
+        <div class="hero-indicators" id="heroIndicators"></div>
+      </div>
+    </section>
+
+    <!-- Infinite Brand Ticker -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">Porsche</div>
+        <div class="marquee-item">Ferrari</div>
+        <div class="marquee-item">Lamborghini</div>
+        <div class="marquee-item">Rolls-Royce</div>
+        <div class="marquee-item">Mercedes-AMG</div>
+        <div class="marquee-item">Bentley</div>
+        <div class="marquee-item">Aston Martin</div>
+        <div class="marquee-item">Porsche</div>
+        <div class="marquee-item">Ferrari</div>
+        <div class="marquee-item">Lamborghini</div>
+        <div class="marquee-item">Rolls-Royce</div>
+        <div class="marquee-item">Mercedes-AMG</div>
+        <div class="marquee-item">Bentley</div>
+        <div class="marquee-item">Aston Martin</div>
+      </div>
+    </div>
+
+    <!-- Animated Counters -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="glass-panel stats-strip reveal">
+          <div class="stat-cell">
+            <div class="stat-num" data-count="186" data-suffix="+">0</div>
+            <div class="stat-label">Teslim Edilen Koleksiyon Aracı</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" data-count="99.4" data-decimals="1" data-suffix="%">0</div>
+            <div class="stat-label">Müşteri Memnuniyet Endeksi</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" data-count="12" data-suffix=" Yıl">0</div>
+            <div class="stat-label">Lüks Segment Galeri Deneyimi</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" data-count="48" data-suffix=" Saat">0</div>
+            <div class="stat-label">Ortalama Noter & Teslim Süresi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-left">
+            <span class="eyebrow">Seçili Envanter</span>
+            <h2 class="section-title">Buzlu cam arkasındaki seçkinler</h2>
+          </div>
+          <a href="vitrin.html" class="btn btn--glass">Tüm Koleksiyonu Gör →</a>
+        </div>
+        <div class="grid-3" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visionary Modules Grid -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-left">
+            <span class="eyebrow">10 Sayfalık Dijital Deneyim</span>
+            <h2 class="section-title">Showroom araçları tek çatıda</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a href="ekspertiz.html" class="glass-panel glass-shimmer reveal reveal-delay-1" style="padding:32px; display:flex; flex-direction:column; gap:14px;">
+            <span class="mono" style="color:var(--gold); font-size:0.74rem;">04 / EKSPERTİZ</span>
+            <h3 style="font-size:1.4rem; font-weight:600;">İnteraktif Gövde & Mikron Haritası</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">Araç üzerindeki her panele tıklayarak orijinal, lokal veya boyalı durumunu mikron değeriyle inceleyin.</p>
+            <span style="color:var(--gold-bright); font-size:0.86rem; margin-top:auto;">Şemayı Aç →</span>
+          </a>
+          <a href="finansman.html" class="glass-panel glass-shimmer reveal reveal-delay-2" style="padding:32px; display:flex; flex-direction:column; gap:14px;">
+            <span class="mono" style="color:var(--gold); font-size:0.74rem;">06 / FİNANSMAN</span>
+            <h3 style="font-size:1.4rem; font-weight:600;">Canlı Kredi & Leasing Simülatörü</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">Peşinat, vade ve faiz oranlarını kaydırarak aylık ödeme dağılımını grafik üzerinde anında görün.</p>
+            <span style="color:var(--gold-bright); font-size:0.86rem; margin-top:auto;">Hesaplamaya Başla →</span>
+          </a>
+          <a href="takas.html" class="glass-panel glass-shimmer reveal reveal-delay-3" style="padding:32px; display:flex; flex-direction:column; gap:14px;">
+            <span class="mono" style="color:var(--gold); font-size:0.74rem;">07 / TAKAS</span>
+            <h3 style="font-size:1.4rem; font-weight:600;">Adım Adım Takas & Ön Değerleme</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">Mevcut aracınızın bilgilerini girerek dakikalar içinde tahmini takas aralığınızı öğrenin.</p>
+            <span style="color:var(--gold-bright); font-size:0.86rem; margin-top:auto;">Değerleme Al →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showroom Feature Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="glass-panel glass-panel--strong reveal" style="display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; overflow:hidden;">
+          <div style="padding:48px;">
+            <span class="eyebrow">Etiler Glass Lounge</span>
+            <h2 class="section-title" style="margin-top:14px;">Kapalı kapılar ardında özel gösterim.</h2>
+            <p class="lead-copy" style="margin-top:16px;">
+              Sani Motors'ta her araç yalnızca randevulu misafirlere, akustik ve ışık kontrollü buzlu cam salonlarda sunulur.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;">
+              <a href="iletisim.html" class="btn btn--primary">Özel Gösterim Planla</a>
+              <a href="hakkimizda.html" class="btn btn--glass">Hikayemizi Okuyun</a>
+            </div>
+          </div>
+          <div style="height:100%; min-height:340px;">
+            <img src="assets/showroom-lounge.jpg" alt="Sani Motors buzlu cam showroom salonu" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const heroVehicles = window.SANI_VEHICLES.slice(0, 4);
+      const mediaWrap = document.getElementById('heroMedia');
+      const indWrap = document.getElementById('heroIndicators');
+      let activeIdx = 0;
+      let timer;
+
+      mediaWrap.innerHTML = heroVehicles.map((v, i) => `
+        <div class="hero-slide ${i === 0 ? 'is-active' : ''}" data-idx="${i}">
+          <img src="${v.image}" alt="${v.brand} ${v.model}">
+        </div>
+      `).join('');
+
+      indWrap.innerHTML = heroVehicles.map((v, i) => `
+        <button type="button" class="hero-dot ${i === 0 ? 'is-active' : ''}" data-idx="${i}">
+          <span class="mono">0${i + 1}</span>
+          <span>${v.brand} ${v.model.split(' ')[0]}</span>
+          <span class="hero-dot-bar"></span>
+        </button>
+      `).join('');
+
+      function setSlide(idx) {
+        activeIdx = idx;
+        const v = heroVehicles[idx];
+        document.querySelectorAll('.hero-slide').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+        document.querySelectorAll('.hero-dot').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+        document.getElementById('hsBadge').textContent = v.badge;
+        document.getElementById('hsIndex').textContent = `0${idx + 1} / 0${heroVehicles.length}`;
+        document.getElementById('hsBrand').textContent = v.brand;
+        document.getElementById('hsModel').textContent = v.model;
+        document.getElementById('hsPrice').textContent = window.formatTRY(v.price);
+        document.getElementById('hsHp').textContent = `${v.hp} HP`;
+        document.getElementById('hsZero').textContent = `${v.zeroHundred} sn`;
+        document.getElementById('hsKm').textContent = window.formatKM(v.km);
+        document.getElementById('hsLink').href = `arac-detay.html?id=${v.id}`;
+        clearInterval(timer);
+        timer = setInterval(() => setSlide((activeIdx + 1) % heroVehicles.length), 6000);
+      }
+
+      indWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.hero-dot');
+        if (!btn) return;
+        setSlide(Number(btn.dataset.idx));
+      });
+
+      timer = setInterval(() => setSlide((activeIdx + 1) % heroVehicles.length), 6000);
+
+      document.getElementById('featuredGrid').innerHTML =
+        window.SANI_VEHICLES.slice(0, 6).map((v, i) => window.renderVehicleCard(v, `reveal-delay-${(i % 3) + 1}`)).join('');
+    })();
+  </script>
+</body>
+</html>

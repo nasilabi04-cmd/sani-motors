@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İnteraktif Vitrin — Sani Motors</title>
+  <meta name="description" content="Sani Motors envanterindeki süperspor ve ultra lüks otomobilleri marka, kategori ve fiyata göre buzlu cam arayüzde filtreleyin.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/mercedes-amg-gt.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 02 / Koleksiyon</span>
+        <h1 class="display-title" style="margin-top:14px;">İnteraktif Vitrin</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Tüm araçlarımız bağımsız ekspertizden geçmiş, noter devrine hazır ve şeffaf geçmiş garantilidir.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <!-- Frosted Filter Bar -->
+        <div class="glass-panel glass-panel--strong reveal" style="padding:24px; margin-bottom:32px;">
+          <div style="display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr auto; gap:16px; align-items:end;">
+            <div class="field">
+              <label for="searchInput">Araç Ara</label>
+              <input id="searchInput" class="input" type="search" placeholder="Marka, model veya renk...">
+            </div>
+            <div class="field">
+              <label for="categoryFilter">Kategori</label>
+              <select id="categoryFilter" class="select">
+                <option value="all">Tümü</option>
+                <option value="Süperspor">Süperspor</option>
+                <option value="Grand Tourer">Grand Tourer</option>
+                <option value="Ultra Lüks">Ultra Lüks</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brandFilter">Marka</label>
+              <select id="brandFilter" class="select">
+                <option value="all">Tüm Markalar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sortFilter">Sıralama</label>
+              <select id="sortFilter" class="select">
+                <option value="featured">Öne Çıkanlar</option>
+                <option value="price-desc">Fiyat (Yüksek → Düşük)</option>
+                <option value="price-asc">Fiyat (Düşük → Yüksek)</option>
+                <option value="hp-desc">Beygir Gücü (En Yüksek)</option>
+                <option value="km-asc">Kilometre (En Düşük)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="gridViewBtn" class="btn btn--primary btn--sm" aria-label="Izgara görünümü">Izgara</button>
+              <button type="button" id="listViewBtn" class="btn btn--glass btn--sm" aria-label="Liste görünümü">Liste</button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08); flex-wrap:wrap; gap:12px;">
+            <span class="mono" style="font-size:0.8rem; color:var(--text-secondary);" id="resultCount">6 araç listeleniyor</span>
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="resetFiltersBtn" class="btn btn--ghost btn--sm">Filtreleri Sıfırla</button>
+              <a href="karsilastir.html" class="btn btn--glass btn--sm">Karşılaştırma Ekranı →</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="vehiclesGrid" class="grid-3 vehicles-container"></div>
+        <div id="emptyState" class="glass-panel" style="display:none; padding:56px; text-align:center;">
+          <h3 style="font-size:1.35rem; margin-bottom:8px;">Aramanızla eşleşen araç bulunamadı</h3>
+          <p style="color:var(--text-secondary); margin-bottom:20px;">Filtreleri genişleterek tüm koleksiyonu yeniden inceleyebilirsiniz.</p>
+          <button type="button" id="emptyResetBtn" class="btn btn--primary">Tüm Araçları Göster</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const vehicles = window.SANI_VEHICLES;
+      const searchEl = document.getElementById('searchInput');
+      const catEl = document.getElementById('categoryFilter');
+      const brandEl = document.getElementById('brandFilter');
+      const sortEl = document.getElementById('sortFilter');
+      const gridEl = document.getElementById('vehiclesGrid');
+      const emptyEl = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultCount');
+      const gridBtn = document.getElementById('gridViewBtn');
+      const listBtn = document.getElementById('listViewBtn');
+
+      const brands = [...new Set(vehicles.map(v => v.brand))];
+      brands.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        brandEl.appendChild(opt);
+      });
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const brand = brandEl.value;
+        const sort = sortEl.value;
+
+        let filtered = vehicles.filter(v => {
+          const matchQ = !q || `${v.brand} ${v.model} ${v.color} ${v.category}`.toLowerCase().includes(q);
+          const matchC = cat === 'all' || v.category === cat;
+          const matchB = brand === 'all' || v.brand === brand;
+          return matchQ && matchC && matchB;
+        });
+
+        if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+        if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+        if (sort === 'hp-desc') filtered.sort((a, b) => b.hp - a.hp);
+        if (sort === 'km-asc') filtered.sort((a, b) => a.km - b.km);
+
+        countEl.textContent = `${filtered.length} araç listeleniyor`;
+        if (!filtered.length) {
+          gridEl.innerHTML = '';
+          emptyEl.style.display = 'block';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        gridEl.innerHTML = filtered.map(v => window.renderVehicleCard(v, 'is-visible')).join('');
+      }
+
+      function resetAll() {
+        searchEl.value = '';
+        catEl.value = 'all';
+        brandEl.value = 'all';
+        sortEl.value = 'featured';
+        render();
+      }
+
+      [searchEl, catEl, brandEl, sortEl].forEach(el => el.addEventListener('input', render));
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      gridBtn.addEventListener('click', () => {
+        gridEl.classList.remove('is-list');
+        gridEl.classList.add('grid-3');
+        gridBtn.className = 'btn btn--primary btn--sm';
+        listBtn.className = 'btn btn--glass btn--sm';
+      });
+      listBtn.addEventListener('click', () => {
+        gridEl.classList.add('is-list');
+        gridEl.classList.remove('grid-3');
+        listBtn.className = 'btn btn--primary btn--sm';
+        gridBtn.className = 'btn btn--glass btn--sm';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

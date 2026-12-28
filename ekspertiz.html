@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekspertiz Şeması — Sani Motors</title>
+  <meta name="description" content="İnteraktif SVG gövde ekspertiz şeması ile araçların mikron boya ölçümlerini ve parça durumlarını şeffaf biçimde inceleyin.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/lamborghini-huracan.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 04 / Şeffaf Ekspertiz</span>
+        <h1 class="display-title" style="margin-top:14px;">İnteraktif Ekspertiz Şeması</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Gövde üzerindeki herhangi bir panele tıklayarak fabrika boya mikron değerini ve uzman notlarını görüntüleyin.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <!-- Vehicle Picker -->
+        <div class="glass-panel glass-panel--strong reveal" style="padding:20px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <label for="expVehicleSelect" class="mono" style="font-size:0.75rem; color:var(--gold); letter-spacing:0.14em;">ARAÇ SEÇİN:</label>
+            <select id="expVehicleSelect" class="select" style="width:auto; min-width:260px;"></select>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="tag tag--emerald">● Orijinal</span>
+            <span class="tag tag--amber">● Lokal Boyalı</span>
+            <span class="tag tag--crimson">● Boyalı</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <!-- Interactive Top-Down SVG Car Diagram -->
+          <div class="glass-panel reveal car-diagram-wrap">
+            <svg viewBox="0 0 320 560" width="100%" style="max-width:340px;" role="img" aria-label="İnteraktif araç gövde ekspertiz şeması">
+              <!-- Front Bumper -->
+              <path class="car-part" data-part="f_bumper" d="M88,42 Q160,12 232,42 L242,74 Q160,54 78,74 Z" />
+              <!-- Hood -->
+              <path class="car-part is-selected" data-part="hood" d="M86,78 Q160,60 234,78 L224,186 Q160,174 96,186 Z" />
+              <!-- Left Front Fender -->
+              <path class="car-part" data-part="fl_fender" d="M52,96 L82,82 L92,190 L48,196 Q44,142 52,96 Z" />
+              <!-- Right Front Fender -->
+              <path class="car-part" data-part="fr_fender" d="M268,96 L238,82 L228,190 L272,196 Q276,142 268,96 Z" />
+              <!-- Windshield (decorative) -->
+              <path d="M98,192 Q160,178 222,192 L212,248 Q160,240 108,248 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+              <!-- Roof -->
+              <path class="car-part" data-part="roof" d="M108,254 Q160,246 212,254 L212,358 Q160,366 108,358 Z" />
+              <!-- Left Door -->
+              <path class="car-part" data-part="fl_door" d="M48,202 L92,198 L102,360 L50,362 Z" />
+              <!-- Right Door -->
+              <path class="car-part" data-part="fr_door" d="M272,202 L228,198 L218,360 L270,362 Z" />
+              <!-- Rear Window (decorative) -->
+              <path d="M108,364 Q160,372 212,364 L220,412 Q160,422 100,412 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+              <!-- Left Rear Fender -->
+              <path class="car-part" data-part="rl_fender" d="M50,368 L100,368 L94,480 L54,468 Q46,420 50,368 Z" />
+              <!-- Right Rear Fender -->
+              <path class="car-part" data-part="rr_fender" d="M270,368 L220,368 L226,480 L266,468 Q274,420 270,368 Z" />
+              <!-- Trunk -->
+              <path class="car-part" data-part="trunk" d="M102,418 Q160,428 218,418 L224,482 Q160,494 96,482 Z" />
+              <!-- Rear Bumper -->
+              <path class="car-part" data-part="r_bumper" d="M84,488 Q160,502 236,488 L228,524 Q160,542 92,524 Z" />
+            </svg>
+          </div>
+
+          <!-- Selected Part Frosted Card & Mechanical Scores -->
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div class="glass-panel glass-panel--gold reveal reveal-delay-1" style="padding:32px;" id="partDetailCard">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <span class="eyebrow">Seçili Panel</span>
+                <span class="tag tag--emerald" id="partStatusBadge">Orijinal</span>
+              </div>
+              <h2 style="font-size:1.85rem; margin-top:12px;" id="partTitle">Kaput</h2>
+              <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div style="padding:16px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                  <div class="spec-mini-label">Boya Kalınlığı</div>
+                  <div class="mono" style="font-size:1.5rem; font-weight:600; margin-top:6px;" id="partMicron">112 µm</div>
+                </div>
+                <div style="padding:16px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                  <div class="spec-mini-label">Genel Ekspertiz Skoru</div>
+                  <div class="mono" style="font-size:1.5rem; font-weight:600; color:var(--gold-bright); margin-top:6px;" id="expTotalScore">99 / 100</div>
+                </div>
+              </div>
+              <p style="color:var(--text-secondary); margin-top:18px;" id="partNote">Fabrika çıkış karbon boya değeri.</p>
+            </div>
+
+            <div class="glass-panel reveal reveal-delay-2" style="padding:32px;">
+              <h3 style="font-size:1.25rem; margin-bottom:18px;">Mekanik & Elektronik Kontroller</h3>
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;"><span>Motor & Şanzıman</span><span class="mono">99%</span></div>
+                  <div class="meter"><div class="meter-fill meter-fill--emerald" style="width:99%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;"><span>Fren & Süspansiyon</span><span class="mono">98%</span></div>
+                  <div class="meter"><div class="meter-fill meter-fill--emerald" style="width:98%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;"><span>Elektronik & Diagnostik</span><span class="mono">100%</span></div>
+                  <div class="meter"><div class="meter-fill" style="width:100%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;"><span>Şasi & Alt Takım</span><span class="mono">100%</span></div>
+                  <div class="meter"><div class="meter-fill meter-fill--emerald" style="width:100%;"></div></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn--primary" style="margin-top:24px; width:100%;" id="downloadReportBtn">Özet Rapor Talebi Gönder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const vehicles = window.SANI_VEHICLES;
+      const params = new URLSearchParams(window.location.search);
+      let current = vehicles.find(v => v.id === params.get('id')) || vehicles[0];
+      let activePartKey = 'hood';
+
+      const select = document.getElementById('expVehicleSelect');
+      select.innerHTML = vehicles.map(v => `<option value="${v.id}" ${v.id === current.id ? 'selected' : ''}>${v.brand} ${v.model} (${v.year})</option>`).join('');
+
+      const statusMeta = {
+        orijinal: { label: 'Orijinal', cls: 'tag tag--emerald' },
+        lokal: { label: 'Lokal Boyalı', cls: 'tag tag--amber' },
+        boyali: { label: 'Boyalı', cls: 'tag tag--crimson' }
+      };
+
+      function paintDiagram() {
+        document.querySelectorAll('.car-part').forEach(el => {
+          const key = el.dataset.part;
+          const info = current.parts[key];
+          if (info) el.dataset.status = info.status;
+          el.classList.toggle('is-selected', key === activePartKey);
+        });
+        const p = current.parts[activePartKey];
+        const meta = statusMeta[p.status] || statusMeta.orijinal;
+        document.getElementById('partTitle').textContent = p.label;
+        document.getElementById('partMicron').textContent = `${p.micron} µm`;
+        document.getElementById('partNote').textContent = p.note;
+        document.getElementById('expTotalScore').textContent = `${current.inspectionScore} / 100`;
+        const badge = document.getElementById('partStatusBadge');
+        badge.textContent = meta.label;
+        badge.className = meta.cls;
+      }
+
+      document.querySelectorAll('.car-part').forEach(el => {
+        el.addEventListener('click', () => {
+          activePartKey = el.dataset.part;
+          paintDiagram();
+        });
+      });
+
+      select.addEventListener('change', () => {
+        current = vehicles.find(v => v.id === select.value) || vehicles[0];
+        paintDiagram();
+      });
+
+      document.getElementById('downloadReportBtn').addEventListener('click', () => {
+        window.showToast(`${current.brand} ${current.model} için ekspertiz raporu talebiniz alındı.`);
+      });
+
+      paintDiagram();
+    })();
+  </script>
+</body>
+</html>

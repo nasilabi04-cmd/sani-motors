@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araç Detayı — Sani Motors</title>
+  <meta name="description" content="Seçilen lüks otomobilin stüdyo görünümü, teknik özellikleri, donanım listesi ve ekspertiz özeti.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero" style="padding-bottom:40px;">
+      <div class="page-hero-bg"><img id="heroBgImg" src="assets/porsche-gt3rs.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+          <div>
+            <span class="eyebrow" id="detailEyebrow">Sayfa 03 / Stüdyo İncelemesi</span>
+            <h1 class="display-title" style="margin-top:12px;" id="detailTitle">911 GT3 RS</h1>
+            <p class="lead-copy" style="margin-top:10px;" id="detailSubtitle"></p>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono" style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.12em;">SATIŞ FİYATI</div>
+            <div class="mono" style="font-size:2rem; font-weight:600; color:var(--gold-bright);" id="detailPrice"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <!-- Studio Stage with Lighting Mode Switcher -->
+        <div class="glass-panel glass-panel--strong reveal" style="overflow:hidden; margin-bottom:28px;">
+          <div id="studioStage" style="position:relative; aspect-ratio:16/8; overflow:hidden; transition: filter 0.6s ease;">
+            <img id="detailImg" src="assets/porsche-gt3rs.jpg" alt="" style="width:100%; height:100%; object-fit:cover;">
+            <div style="position:absolute; top:20px; left:20px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="tag tag--gold" id="detailBadge"></span>
+              <span class="tag" id="detailLocation"></span>
+            </div>
+            <div id="studioTint" style="position:absolute; inset:0; pointer-events:none; transition:background 0.6s ease;"></div>
+          </div>
+          <div style="padding:18px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; border-top:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">STÜDYO IŞIK MODU:</span>
+              <button type="button" class="btn btn--primary btn--sm light-mode-btn" data-mode="obsidian">Obsidyen</button>
+              <button type="button" class="btn btn--glass btn--sm light-mode-btn" data-mode="champagne">Şampanya</button>
+              <button type="button" class="btn btn--glass btn--sm light-mode-btn" data-mode="ice">Buz Beyazı</button>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <label for="vehicleSwitch" class="mono" style="font-size:0.74rem; color:var(--text-muted); align-self:center;">ARAÇ DEĞİŞTİR:</label>
+              <select id="vehicleSwitch" class="select" style="width:auto; padding:8px 14px; font-size:0.84rem;"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <!-- Specs Matrix -->
+          <div class="glass-panel reveal" style="padding:32px;">
+            <span class="eyebrow">Teknik Veriler</span>
+            <h2 style="font-size:1.55rem; margin-top:10px; margin-bottom:22px;">Mühendislik Özeti</h2>
+            <div id="specsTable" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"></div>
+
+            <div style="margin-top:28px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.08);">
+              <div class="mono" style="font-size:0.74rem; color:var(--gold); letter-spacing:0.14em; margin-bottom:12px;">ÖNE ÇIKAN DONANIMLAR</div>
+              <div id="highlightsWrap" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- Action & Score Card -->
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div class="glass-panel glass-panel--gold reveal reveal-delay-1" style="padding:32px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span class="eyebrow">Ekspertiz Skoru</span>
+                <span class="mono" style="font-size:1.45rem; font-weight:600; color:var(--emerald);" id="detailScore">99 / 100</span>
+              </div>
+              <div class="meter"><div class="meter-fill meter-fill--emerald" id="scoreMeter" style="width:99%;"></div></div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:16px;">
+                Gövde, şasi, motor ve elektronik sistemler bağımsız uzmanlarımız tarafından kayıt altına alınmıştır.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;">
+                <a id="detailExpLink" href="ekspertiz.html" class="btn btn--glass">Tam Ekspertiz Şeması</a>
+                <a id="detailFinLink" href="finansman.html" class="btn btn--glass">Finansman Hesapla</a>
+              </div>
+            </div>
+
+            <div class="glass-panel reveal reveal-delay-2" style="padding:32px;">
+              <h3 style="font-size:1.3rem; margin-bottom:8px;">Özel Gösterim & Rezervasyon</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:20px;">
+                Bu aracı Nişantaşı veya Etiler salonumuzda baş başa incelemek için hemen randevu oluşturun.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <a href="iletisim.html" class="btn btn--primary">VIP Randevu Al</a>
+                <a href="takas.html" class="btn btn--glass">Takas Teklifi İste</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const vehicles = window.SANI_VEHICLES;
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || vehicles[0].id;
+      const v = vehicles.find(x => x.id === id) || vehicles[0];
+
+      const switcher = document.getElementById('vehicleSwitch');
+      switcher.innerHTML = vehicles.map(item => `<option value="${item.id}" ${item.id === v.id ? 'selected' : ''}>${item.brand} ${item.model}</option>`).join('');
+      switcher.addEventListener('change', () => {
+        window.location.href = `arac-detay.html?id=${switcher.value}`;
+      });
+
+      document.title = `${v.brand} ${v.model} — Sani Motors`;
+      document.getElementById('detailEyebrow').textContent = `${v.brand} • ${v.category} • ${v.year}`;
+      document.getElementById('detailTitle').textContent = v.model;
+      document.getElementById('detailSubtitle').textContent = v.summary;
+      document.getElementById('detailPrice').textContent = window.formatTRY(v.price);
+      document.getElementById('detailImg').src = v.image;
+      document.getElementById('detailImg').alt = `${v.brand} ${v.model}`;
+      document.getElementById('heroBgImg').src = v.image;
+      document.getElementById('detailBadge').textContent = v.badge;
+      document.getElementById('detailLocation').textContent = v.location;
+      document.getElementById('detailScore').textContent = `${v.inspectionScore} / 100`;
+      document.getElementById('scoreMeter').style.width = `${v.inspectionScore}%`;
+      document.getElementById('detailExpLink').href = `ekspertiz.html?id=${v.id}`;
+      document.getElementById('detailFinLink').href = `finansman.html?price=${v.price}`;
+
+      const specRows = [
+        ['Motor', v.engine],
+        ['Beygir Gücü', `${v.hp} HP`],
+        ['Tork', v.torque],
+        ['0–100 km/s', `${v.zeroHundred} sn`],
+        ['Azami Hız', `${v.topSpeed} km/s`],
+        ['Şanzıman', v.transmission],
+        ['Çekiş', v.drivetrain],
+        ['Kilometre', window.formatKM(v.km)],
+        ['Dış Renk', v.color],
+        ['İç Mekan', v.interior]
+      ];
+      document.getElementById('specsTable').innerHTML = specRows.map(([k, val]) => `
+        <div style="padding:14px 16px; border-radius:14px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.08);">
+          <div class="spec-mini-label">${k}</div>
+          <div style="font-size:0.95rem; font-weight:500; margin-top:4px;">${val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('highlightsWrap').innerHTML = v.highlights.map(h => `<span class="tag">${h}</span>`).join('');
+
+      const tint = document.getElementById('studioTint');
+      const stage = document.getElementById('studioStage');
+      document.querySelectorAll('.light-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.light-mode-btn').forEach(b => b.className = 'btn btn--glass btn--sm light-mode-btn');
+          btn.className = 'btn btn--primary btn--sm light-mode-btn';
+          const m = btn.dataset.mode;
+          if (m === 'obsidian') {
+            tint.style.background = 'transparent';
+            stage.style.filter = 'contrast(1.04) brightness(0.96)';
+          } else if (m === 'champagne') {
+            tint.style.background = 'radial-gradient(circle at 60% 30%, rgba(214,177,114,0.22), transparent 65%)';
+            stage.style.filter = 'sepia(0.14) contrast(1.06) brightness(1.02)';
+          } else {
+            tint.style.background = 'radial-gradient(circle at 40% 25%, rgba(190,220,255,0.22), transparent 65%)';
+            stage.style.filter = 'saturate(0.88) brightness(1.08) contrast(1.05)';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

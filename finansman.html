@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finansman & Kredi — Sani Motors</title>
+  <meta name="description" content="Sani Motors canlı kredi ve leasing simülatörü ile aylık ödeme planınızı anında hesaplayın.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-bg"><img src="assets/rolls-royce-ghost.jpg" alt=""></div>
+      <div class="page-hero-scrim"></div>
+      <div class="container">
+        <span class="eyebrow">Sayfa 06 / Finansman</span>
+        <h1 class="display-title" style="margin-top:14px;">Esnek Finansman Planı</h1>
+        <p class="lead-copy" style="margin-top:14px;">
+          Araç bedeli, peşinat, vade ve aylık faiz oranlarını kaydırarak özel ödeme tablonuzu gerçek zamanlı oluşturun.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--compact">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <!-- Sliders -->
+          <div class="glass-panel glass-panel--strong reveal" style="padding:36px; display:flex; flex-direction:column; gap:26px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <label for="priceRange" style="font-size:0.84rem; color:var(--text-secondary);">ARAÇ BEDELİ</label>
+                <span class="mono" style="font-weight:600; color:var(--gold-bright);" id="priceOut">₺30.000.000</span>
+              </div>
+              <input id="priceRange" class="range-slider" type="range" min="10000000" max="60000000" step="500000" value="30000000">
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <label for="downRange" style="font-size:0.84rem; color:var(--text-secondary);">PEŞİNAT ORANI</label>
+                <span class="mono" style="font-weight:600;" id="downOut">%40</span>
+              </div>
+              <input id="downRange" class="range-slider" type="range" min="20" max="80" step="5" value="40">
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <label for="termRange" style="font-size:0.84rem; color:var(--text-secondary);">VADE SÜRESİ</label>
+                <span class="mono" style="font-weight:600;" id="termOut">24 Ay</span>
+              </div>
+              <input id="termRange" class="range-slider" type="range" min="6" max="48" step="6" value="24">
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <label for="rateRange" style="font-size:0.84rem; color:var(--text-secondary);">AYLIK FAİZ ORANI</label>
+                <span class="mono" style="font-weight:600;" id="rateOut">%2.89</span>
+              </div>
+              <input id="rateRange" class="range-slider" type="range" min="1.5" max="4.5" step="0.05" value="2.89">
+            </div>
+
+            <button type="button" class="btn btn--primary" id="applyFinanceBtn" style="margin-top:6px;">Ön Onay Talebi Gönder</button>
+          </div>
+
+          <!-- Donut & Summary -->
+          <div class="glass-panel glass-panel--gold reveal reveal-delay-1" style="padding:36px;">
+            <span class="eyebrow">Aylık Ödeme Özeti</span>
+            <div class="mono" style="font-size:clamp(2.1rem, 4vw, 3rem); font-weight:600; color:var(--gold-bright); margin-top:10px;" id="monthlyOut">₺0</div>
+            <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:26px;">Tahmini aylık taksit tutarı</div>
+
+            <div style="display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap;">
+              <svg width="176" height="176" viewBox="0 0 180 180" aria-label="Anapara ve faiz dağılım grafiği">
+                <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="18"></circle>
+                <circle id="principalArc" cx="90" cy="90" r="68" fill="none" stroke="#d6b172" stroke-width="18" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="120" transform="rotate(-90 90 90)" style="transition:stroke-dashoffset 0.45s ease;"></circle>
+                <text x="90" y="88" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono" font-size="16" font-weight="600" id="principalPct">70%</text>
+                <text x="90" y="108" text-anchor="middle" fill="rgba(226,232,240,0.65)" font-family="Outfit" font-size="11">Anapara</text>
+              </svg>
+              <div style="display:flex; flex-direction:column; gap:14px; flex:1; min-width:200px;">
+                <div style="padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.04);">
+                  <div class="spec-mini-label">Peşinat Tutarı</div>
+                  <div class="mono" style="font-size:1.05rem; margin-top:2px;" id="downAmtOut">₺0</div>
+                </div>
+                <div style="padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.04);">
+                  <div class="spec-mini-label">Kredi Tutarı</div>
+                  <div class="mono" style="font-size:1.05rem; margin-top:2px;" id="loanAmtOut">₺0</div>
+                </div>
+                <div style="padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.04);">
+                  <div class="spec-mini-label">Toplam Geri Ödeme</div>
+                  <div class="mono" style="font-size:1.05rem; margin-top:2px;" id="totalOut">₺0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const priceEl = document.getElementById('priceRange');
+      const downEl = document.getElementById('downRange');
+      const termEl = document.getElementById('termRange');
+      const rateEl = document.getElementById('rateRange');
+
+      if (params.get('price')) {
+        const p = Math.min(60000000, Math.max(10000000, Number(params.get('price'))));
+        priceEl.value = p;
+      }
+
+      const circ = 2 * Math.PI * 68;
+      const arc = document.getElementById('principalArc');
+      arc.setAttribute('stroke-dasharray', circ.toFixed(1));
+
+      function calc() {
+        const price = Number(priceEl.value);
+        const downPct = Number(downEl.value);
+        const months = Number(termEl.value);
+        const monthlyRate = Number(rateEl.value) / 100;
+
+        const downAmt = price * (downPct / 100);
+        const loanAmt = price - downAmt;
+        const monthly = loanAmt * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+        const total = monthly * months;
+        const principalShare = loanAmt / total;
+
+        document.getElementById('priceOut').textContent = window.formatTRY(price);
+        document.getElementById('downOut').textContent = `%${downPct}`;
+        document.getElementById('termOut').textContent = `${months} Ay`;
+        document.getElementById('rateOut').textContent = `%${Number(rateEl.value).toFixed(2)}`;
+        document.getElementById('monthlyOut').textContent = window.formatTRY(monthly);
+        document.getElementById('downAmtOut').textContent = window.formatTRY(downAmt);
+        document.getElementById('loanAmtOut').textContent = window.formatTRY(loanAmt);
+        document.getElementById('totalOut').textContent = window.formatTRY(total);
+        document.getElementById('principalPct').textContent = `${Math.round(principalShare * 100)}%`;
+        arc.style.strokeDashoffset = (circ * (1 - principalShare)).toFixed(1);
+      }
+
+      [priceEl, downEl, termEl, rateEl].forEach(el => el.addEventListener('input', calc));
+      document.getElementById('applyFinanceBtn').addEventListener('click', () => {
+        window.showToast('Finansman ön onay talebiniz danışman ekibimize iletildi.');
+      });
+      calc();
+    })();
+  </script>
+</body>
+</html>
